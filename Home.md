@@ -307,9 +307,9 @@ Bulma has many popular components and elements from button layout and colors, to
 * Breadcrumbs and Tabs
 * Cards
 * Images
+* Notifications
 * Delete
 * Progress Bars
-* Notifications
 
 ### Navbars
 Navbars in Bulma are responsive and they can support images, links, buttons, and dropdowns. Navbars are vital for navigating through websites. Bulma makes it easy by including class modifiers. Listed below are the class modifiers and what they do within a navbar.
@@ -456,4 +456,10 @@ Example code for a well developed card is shown below.
 ```
 
 ### Images
+
+### Notifications
+
+### Delete
+
+### Progress Bars
 
