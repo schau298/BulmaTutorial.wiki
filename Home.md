@@ -11,7 +11,7 @@ In the following wiki pages you will have everything you need to get a running s
 * Getting Started with Bulma
 * Layouts, Reactiveness, and Forms
 * Popular Bulma Components
-* Other Bulma Features
+* External Resources and References 
 ## Training Module Overview
 The main focus of this training module is to cover the basic components of the Bulma Framework. The concept behind the training is to learn how to create a responsive, organized, and stylish web-application using the Bulma Framework. We will be using Visual Studio 2019 to modify a simple MVC application to show off the Bulma CSS Framework. You will need prior experience working with Visual Studio, HTML and CSS. You will also need to download a GitHub starter file and follow the lab instructions to make it responsive and stylish. By the end of this training module you will be able to implement the Bulma framework, while using its various classes and modifiers in your own applications.
 
@@ -24,6 +24,15 @@ The main focus of this training module is to cover the basic components of the B
 ## Introduction to the Bulma Framework
 Bulma is a popular CSS library that is used to enhance web pages and helps limit the amount of CSS needed by a programmer. Some other notable attributes of Bulma is that it is a free open source framework that provides simple and easy to use components to build responsive web interfaces. With simple to use components Bulma provides a faster turn-around time and, as stated before, limits the total amount of CSS needed in a web page. Bulma can be implemented into a web page with one simple CSS file by CDN. Some of the biggest benefits of Bulma include lightweight, responsive design, simple syntax, highly customizable, and easy to use. Due to its responsiveness Bulma is very mobile friendly.
 
+### Bulma Syntax
+The Bulma framework contains a very simple styling syntax. To include Bulma syntax into your everyday HTML code you would add a modifier class that starts with either _is-_ or _has-_. For example:
+
+```ruby
+<button class="button is-primary">
+  Button
+</button>
+```
+
 Bulma features six main colors which can be implemented using the following modifiers:
 1. is-primary
 1. is-link
@@ -31,6 +40,12 @@ Bulma features six main colors which can be implemented using the following modi
 1. is-success
 1. is-warning
 1. is-danger
+
+Bulma features a super simple sizing scheme. Besides the default size, Bulma includes:
+
+* is-small
+* is-medium
+* is-large
 
 ## Getting Started with Bulma
 What makes Bulma so easy is that you only need one CSS file to use most of its functions.
@@ -456,10 +471,48 @@ Example code for a well developed card is shown below.
 ```
 
 ### Images
+With Bulma you can add a container to images to make them responsive. some of the features that are included are fixed square, rounded, and retina images. There are seven dimensions you can choose from for images. The seven dimensions are: 
 
-### Notifications
+1. image is-16x16
+1. image is-24x24
+1. image is-32x32
+1. image is-48x48
+1. image is-64x64
+1. image is-96x96	
+1. image is-128x128	
 
-### Delete
+You can create an easily rounded image by adding the is-rounded class modifier to the img tag. Going back to retina images it allows you to resize images that may be too big for the container they are in. So using the image is-XxX modifier in the figure class container you can resize an image to fit the container. 
+
+```ruby
+<figure class="image is-128x128">
+  <img src="https://bulma.io/images/placeholders/256x256.png">
+</figure>
+```
+
+### Notifications and Delete
+Notifications are a very simple element you can add to your webpage with Bulma. The notifications are used to create a bold notification block to alert users of something. Notifications can be perfectly combined with the delete functionality. To implement a notification all you have to do is add the class modifier "notification" to a div class. You can customize notifications with different colors by using the color class modifiers discussed earlier. The delete function is perfect for notifications because it allows the user to clear the notification. The delete functionality is used with a button tag with a class of "delete". You can customize the delete functionality by using the color and size class modifiers. Example code of the notification with the delete functionality is shown below.
+
+```ruby
+<div class="notification is-primary">
+  <button class="delete"></button>
+  Primar lorem ipsum dolor sit amet, consectetur
+  adipiscing elit lorem ipsum dolor. <strong>Pellentesque risus mi</strong>, tempus quis placerat ut, porta nec nulla. Vestibulum rhoncus ac ex sit amet fringilla. Nullam gravida purus diam, et dictum <a>felis venenatis</a> efficitur.
+</div>
+```
+
 
 ### Progress Bars
+Progress bars in Bulma are super simple and used to improve the style of the native progress HTML tag. With Bulma you can add colors, sizes, and indeterminate functionality. The indeterminate progress bar is used when the value attribute is missing from the HTML tag. The indeterminate shows the progress bar moving. All of this can be done by adding the class modifiers to the HTML progress tag. Example code of a progress bar with Bulma is shown below. 
 
+```ruby
+<progress class="progress is-small is-primary" max="100">15%</progress>
+<progress class="progress is-danger" max="100">30%</progress>
+<progress class="progress is-medium is-dark" max="100">45%</progress>
+<progress class="progress is-large is-info" max="100">60%</progress>
+```
+
+## External Resources and References
+This Bulma training module is made possibly by many important external resources and references. You can find the links to helpful resources listed below.
+* [Bulma](https://bulma.io/documentation/overview/)
+* [Scotch.io](https://scotch.io/bar-talk/get-to-know-bulma-my-current-favorite-css-framework)
+* [Hubspot](https://blog.hubspot.com/website/bulma-css)
