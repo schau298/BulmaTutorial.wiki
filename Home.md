@@ -299,3 +299,161 @@ Listed below is a full example of a Bulma form using inputs, icons, checkboxes, 
   </div>
 </div>
 ```
+
+## Popular Bulma Components
+Bulma has many popular components and elements from button layout and colors, to responsive navbars and menus. Some of the components and elements we will cover are:
+
+* Navbars
+* Breadcrumbs and Tabs
+* Cards
+* Images
+* Delete
+* Progress Bars
+* Notifications
+
+### Navbars
+Navbars in Bulma are responsive and they can support images, links, buttons, and dropdowns. Navbars are vital for navigating through websites. Bulma makes it easy by including class modifiers. Listed below are the class modifiers and what they do within a navbar.
+
+* navbar: The main container for a navbar.
+* navbar-brand: Usually used to put an image or name on the left side of the navbar.
+* navbar-burger: A toggle menu used for mobile devices that shows the navigation.
+* navbar-menu: Right side of the navbar and is hidden on mobile devices but shown on desktops.
+* navbar-start: Left part of the menu which appears near the navbar brand element.
+* navbar-end: Right part of the menu which appears at the end of the navbar.
+* navbar-item: Single item of the navbar, usually an anchor tag or div. 
+* navbar-link: A link for a dropdown.
+* navbar-dropdown: Dropdown menu.
+* navbar-divider: Horizontal line dividing navbar elements.
+
+Below is an example of a basic navbar styled with Bulma.
+
+```ruby
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item" href="https://bulma.io">
+      <img src="https://bulma.io/images/bulma-logo.png" width="112" height="28">
+    </a>
+
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <div id="navbarBasicExample" class="navbar-menu">
+    <div class="navbar-start">
+      <a class="navbar-item">
+        Home
+      </a>
+
+      <a class="navbar-item">
+        Documentation
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More
+        </a>
+
+        <div class="navbar-dropdown">
+          <a class="navbar-item">
+            About
+          </a>
+          <a class="navbar-item">
+            Jobs
+          </a>
+          <a class="navbar-item">
+            Contact
+          </a>
+          <hr class="navbar-divider">
+          <a class="navbar-item">
+            Report an issue
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar-end">
+      <div class="navbar-item">
+        <div class="buttons">
+          <a class="button is-primary">
+            <strong>Sign up</strong>
+          </a>
+          <a class="button is-light">
+            Log in
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+```
+
+Navbars can also include a fixed or transparent element. For a fixed navabr this can be added by simply including the is-fixed-top or is-fixed-bottom to the nav class. For the transparent navbar you would have to add the class modifier is-transparent to the nav class. 
+
+### Breadcrumbs and Tabs
+Breadcrumbs and tabs are another way to include navigation for a webpage using Bulma. The Bulma breadcrumb can be implemented by adding a breadcrumb container and an unordered list. 
+
+An example of breadcrumbs being used is shown below. 
+
+```ruby 
+<nav class="breadcrumb is-centered" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="#">Bulma</a></li>
+    <li><a href="#">Documentation</a></li>
+    <li><a href="#">Components</a></li>
+    <li class="is-active"><a href="#" aria-current="page">Breadcrumb</a></li>
+  </ul>
+</nav>
+```
+
+Tabs are very similar to breadcrumbs and can be implemented by using the class modifier tabs instead of breadcrumb. You can actually turn the code listed above into tabs by simply replacing the classes in the `nav` to "tabs". You can customize the tabs using the size class modifiers and alignment modifiers. 
+
+### Cards
+Cards are another amazing component of the Bulma framework. They can be easily implemented using a few class modifiers. Listed below are the components that are recommended to create an amazing card. 
+
+* card: The main container for a card.
+* card-header: Horizontal bar with shadowing.
+* card-header-title: Left aligned bolded text for a title.
+* card-header-icon: A placeholder icon.
+* card-image: An image that covers the width of the card.
+* card-content: Multipurpose container.
+* card-footer: Used usually for horizontal list controls.
+* card-footer-item: A repeatable list item. 
+
+Example code for a well developed card is shown below.
+
+```ruby
+<div class="card">
+  <div class="card-image">
+    <figure class="image is-4by3">
+      <img src="https://bulma.io/images/placeholders/1280x960.png" alt="Placeholder image">
+    </figure>
+  </div>
+  <div class="card-content">
+    <div class="media">
+      <div class="media-left">
+        <figure class="image is-48x48">
+          <img src="https://bulma.io/images/placeholders/96x96.png" alt="Placeholder image">
+        </figure>
+      </div>
+      <div class="media-content">
+        <p class="title is-4">John Smith</p>
+        <p class="subtitle is-6">@johnsmith</p>
+      </div>
+    </div>
+
+    <div class="content">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      Phasellus nec iaculis mauris. <a>@bulmaio</a>.
+      <a href="#">#css</a> <a href="#">#responsive</a>
+      <br>
+      <time datetime="2016-1-1">11:09 PM - 1 Jan 2016</time>
+    </div>
+  </div>
+</div>
+```
+
+### Images
+
