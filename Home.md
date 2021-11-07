@@ -177,4 +177,125 @@ A reference to different layouts and sizes are shown in the table below.
 |.container .is-max-desktop | Full width | 960px | 960px | 960px |
 |.container .is-max-widescreen | Full width | 960px | 1152px | 1152px |
 
+### Bulma Forms
+All of Bulma's form controls are designed for consistency and are simple to implement and use.
+The following HTML form elements are supported with Bulma:
 
+* `label`
+* `input`
+* `textarea`
+* `select`
+* `checkbox`
+* `radio`
+* `button`
+* `help`
+
+Wrapping the code for a from with Bulma's field modifier class acts as a container to keep all form spacing consistent. The field modifier class can be used with a text label, form control, or help text. 
+
+The Bulma form control is a block container used to enhance form controls by wrapping the elements together. The form control class modifier should only be used with input, select, button, and icon. The main reasons to use a container would be to keep spacing consistent, amend and prepend icons to a form, combine form controls into a list and into a group. 
+
+You can change input sizes by using the is-small, is-medium, is-large class modifiers. 
+
+Another neat feature of Bulma is the form addons. Form addons allow you to attach controls together by using a simple class modifier to the field container. An example of this would be the following code where it adds a search button to an input. 
+```ruby
+<div class="field has-addons">
+  <div class="control">
+    <input class="input" type="text" placeholder="Find a repository">
+  </div>
+  <div class="control">
+    <a class="button is-info">
+      Search
+    </a>
+  </div>
+</div>
+```
+You can also add other class modifiers to move where you would like the addon at. It is as simple as adding has-addons-right or has-addons-centered after the original field has-addons. There are so many other features within Bulma forms that you can find at the following link [Bulma Forms](https://bulma.io/documentation/form/general/).
+
+Listed below is a full example of a Bulma form using inputs, icons, checkboxes, selects, textarea, and buttons.
+
+```ruby
+<div class="field">
+  <label class="label">Name</label>
+  <div class="control">
+    <input class="input" type="text" placeholder="Text input">
+  </div>
+</div>
+
+<div class="field">
+  <label class="label">Username</label>
+  <div class="control has-icons-left has-icons-right">
+    <input class="input is-success" type="text" placeholder="Text input" value="bulma">
+    <span class="icon is-small is-left">
+      <i class="fas fa-user"></i>
+    </span>
+    <span class="icon is-small is-right">
+      <i class="fas fa-check"></i>
+    </span>
+  </div>
+  <p class="help is-success">This username is available</p>
+</div>
+
+<div class="field">
+  <label class="label">Email</label>
+  <div class="control has-icons-left has-icons-right">
+    <input class="input is-danger" type="email" placeholder="Email input" value="hello@">
+    <span class="icon is-small is-left">
+      <i class="fas fa-envelope"></i>
+    </span>
+    <span class="icon is-small is-right">
+      <i class="fas fa-exclamation-triangle"></i>
+    </span>
+  </div>
+  <p class="help is-danger">This email is invalid</p>
+</div>
+
+<div class="field">
+  <label class="label">Subject</label>
+  <div class="control">
+    <div class="select">
+      <select>
+        <option>Select dropdown</option>
+        <option>With options</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="field">
+  <label class="label">Message</label>
+  <div class="control">
+    <textarea class="textarea" placeholder="Textarea"></textarea>
+  </div>
+</div>
+
+<div class="field">
+  <div class="control">
+    <label class="checkbox">
+      <input type="checkbox">
+      I agree to the <a href="#">terms and conditions</a>
+    </label>
+  </div>
+</div>
+
+<div class="field">
+  <div class="control">
+    <label class="radio">
+      <input type="radio" name="question">
+      Yes
+    </label>
+    <label class="radio">
+      <input type="radio" name="question">
+      No
+    </label>
+  </div>
+</div>
+
+<div class="field is-grouped">
+  <div class="control">
+    <button class="button is-link">Submit</button>
+  </div>
+  <div class="control">
+    <button class="button is-link is-light">Cancel</button>
+  </div>
+</div>
+```
