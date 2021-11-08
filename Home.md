@@ -510,15 +510,7 @@ Progress bars in Bulma are super simple and used to improve the style of the nat
 <progress class="progress is-medium is-dark" max="100">45%</progress>
 <progress class="progress is-large is-info" max="100">60%</progress>
 ```
-### The Lab
-##Overview
-This lab will teach you how to completely style a scaffolded database MVC application that has Create, Edit, Delete, Details, and Index View all with Bulma. 
 
-To complete this lab you will need:
-1.prior experience working with an MVC application
-1.using Visual Studio 2019
-1.HTML and CSS experience
-1.Basic understanding of C#
 
 
 
