@@ -510,6 +510,181 @@ Progress bars in Bulma are super simple and used to improve the style of the nat
 <progress class="progress is-medium is-dark" max="100">45%</progress>
 <progress class="progress is-large is-info" max="100">60%</progress>
 ```
+Part One:
+Overview
+This lab will teach you how to completely style a scaffolded database MVC application that has Create, Edit, Delete, Details, and Index View all with Bulma. 
+
+To complete this lab you will need:
+ prior experience working with an MVC application
+using Visual Studio 2019
+HTML and CSS experience
+Basic understanding of C#
+First off, Download the GitHub Bulma Tutorial project: https://github.com/schau298/BulmaTutorial.git
+Open the project solution in Visual Studio 2019. 
+
+Before anything else, run the “update-database” command to download the database to your system.
+Run the application and take a look at the Elements tab to see some basic styling techniques with Bulma.
+Now head over to the Bulma Practice tab, this view gives you an example of how Bulma can style a database.
+The Bulma Lab tab is the database that you are going to be styling with Bulma in this lab.
+Open the following folder Views > BulmaLab. There is a Create, Edit, Delete, Details, and Index View.
+First off, open the Index.cshtml file.
+We are going to be adding the <!DOCTYPE html> to the top of the file right above the <html> tag.
+Next we are going to add this code in between the <html> and <body> tag. This code sets the page up to be Bulma friendly by making the webpage responsive.
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+</head>
+Now we can start using Bulma. Begin by adding a background color class of your choice to the opening <body> tag. 
+
+<body style="height: 1000px;" class="has-background-primary-light">
+
+Edit the <h1> tag to use the hero, title, and/or the text-weight elements. 
+
+<h1 class="hero is-warning title is-1 has-text-weight-bold">Favorite Foods</h1>
+
+Edit the <p> tag to give the Title a subtitle.
+
+<p class="subtitle  has-text-info">The Bulma Lab Example</p>
+
+Style the Create New link by adding the button element to it
+	
+	<a class="button is-success" asp-action="Create">Create</a>
+
+Style the table using any of the Bulma table modifiers:
+	
+	<table class="table is-striped is-hoverable is-bordered is-fullwidth has-background-warning-light">
+
+Style the table header by giving it a darker color and font.
+
+	<thead class="has-background-warning has-text-weight-bold">
+
+Style the Edit, Delete, and Details buttons at the bottom of the page by giving them the  “button” modifier and one of the six color modifiers.
+	
+	<a class="button is-small is-warning"
+
+Now run the project and take a look at the Bulma Lab tab to view your styling on the Index View. 
+
+Part 2
+Open the Details.cshtml file in the BulmaLab folder
+Since you already know the code that needs to be added to make the webpage Bulma friendly, we added it for you.
+Edit the <body> tag and give your page a background color.
+	
+	class="has-background-primary-light"
+
+Edit the <h1> tag and add the hero and title element to make it stand out.  
+
+class="hero is-warning title is-1"
+Edit the file to display like this, which uses <div> tags instead and uses the column modifiers.
+
+	<div class="columns">
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Food)</h1>
+                @Html.DisplayFor(model => model.Food)
+            </div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Category)</h1>
+                @Html.DisplayFor(model => model.Category)
+</div>
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Brand)</h1>
+                @Html.DisplayFor(model => model.Brand)
+</div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Cost)</h1>
+                @Html.DisplayFor(model => model.Cost)
+</div>
+        </div>
+    </div>
+
+Style the Columns however you like by giving them using whatever color, size, and text style you want.
+Just like in part one, give the edit and cancel links a button modifier and color
+
+	class="button is-warning"
+
+Part Three
+Open the Create.cshtml file in the BulmaLab folder.
+Edit the body tag to display a has-background- with a color of your choice.
+Give the <h1> tag a hero and title modifier like we have already done in previous sections.
+Modify the form controls to use Bulma modifiers instead:
+
+<form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="has-text-danger"></div>
+                <div class="field">
+                    <label asp-for="Food" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Food" class="input" type="text" placeholder="Apple" />
+                        <span asp-validation-for="Food" class="has-text-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Category" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Category" class="input" type="text" placeholder="Fruit" />
+                        <span asp-validation-for="Category" class="has-text-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Brand" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Brand" class="input" type="text" placeholder="Fruity Orchards" />
+                        <span asp-validation-for="Brand" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Cost" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Cost" class="input" type="text" placeholder="3" />
+                        <span asp-validation-for="Cost" class="text-danger"></span>
+                    </div>
+                </div>
+Edit the <div class="form-group"> to display class=”control instead. Then put this div inside of another div that uses <div class=”field”>
+Edit the input class to use the button modifier and a Bulma color like this
+
+	<input type="submit" value="Create" class="button is-success" />
+
+Edit the final section of the file to use the control modifier in the <div> tag and the button modifier in the <a> tag. 
+
+<div class="control">
+        <a class="button is-danger" asp-action="Index">Cancel</a>
+    </div>
+
+To save some time copy everything from <!DOCTYPE html> down.
+Now open the Edit.cshtml file and paste everything in it. Change any instances of Create to Edit and that is all you need to do for the edit page.
+Part 4
+Open up the Delete.cshtml file in the BulmaLab folder. 
+You should be able to copy and paste code from the details view into the delete view like this:
+
+<h1 class="hero is-warning title is-1">Are you sure you want to delete this?</h1>
+    <div>
+        <hr />
+        <div class="columns">
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Food)</h1>
+                @Html.DisplayFor(model => model.Food)
+            </div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Category)</h1>
+                @Html.DisplayFor(model => model.Category)
+            </div>
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Brand)</h1>
+                @Html.DisplayFor(model => model.Brand)
+            </div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Cost)</h1>
+                @Html.DisplayFor(model => model.Cost)
+            </div>
+        </div>
+    </div>
+
+Change the <h1> tag to something like Delete instead of details like the example code above. 
+Lastly, add button, color and, styling modifiers to the links at the end of the file like this:
+
+<input type="hidden" asp-for="ID" />
+        <input type="submit" value="Delete" class="button is-focused is-success" /> |
+        <a class="button is-focused is-danger" asp-action="Index">Cancel</a>
 
 ## External Resources and References
 This Bulma training module is made possibly by many important external resources and references. You can find the links to helpful resources listed below.
