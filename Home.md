@@ -11,6 +11,7 @@ In the following wiki pages you will have everything you need to get a running s
 * Getting Started with Bulma
 * Layouts, Reactiveness, and Forms
 * Popular Bulma Components
+* The Bulma Lab
 * External Resources and References 
 ## Training Module Overview
 The main focus of this training module is to cover the basic components of the Bulma Framework. The concept behind the training is to learn how to create a responsive, organized, and stylish web-application using the Bulma Framework. We will be using Visual Studio 2019 to modify a simple MVC application to show off the Bulma CSS Framework. You will need prior experience working with Visual Studio, HTML and CSS. You will also need to download a GitHub starter file and follow the lab instructions to make it responsive and stylish. By the end of this training module you will be able to implement the Bulma framework, while using its various classes and modifiers in your own applications.
@@ -511,7 +512,183 @@ Progress bars in Bulma are super simple and used to improve the style of the nat
 <progress class="progress is-large is-info" max="100">60%</progress>
 ```
 
+## The Bulma Lab
+### Lab Overview
+This lab will teach you how to completely style a scaffolded database MVC application that has Create, Edit, Delete, Details, and Index View all with Bulma.
 
+To complete this lab you will need:
+
+* Prior experience with MVC applications
+* Visual Studio Code 2019
+* Experience with HTML and CSS
+* Basic understanding of C#
+
+### Part One
+1. First off, Download the GitHub Bulma Tutorial project: https://github.com/schau298/BulmaTutorial.git
+1. Open the project solution in Visual Studio 2019. 
+1. Before anything else, run the **“update-database”** command to download the database to your system.
+1. Run the application and take a look at the Elements tab to see some basic styling techniques with Bulma.
+1. Now head over to the Bulma Practice tab, this view gives you an example of how Bulma can style a database.
+1. The Bulma Lab tab is the database that you are going to be styling with Bulma in this lab.
+1. Open the following folder Views > BulmaLab. There is a Create, Edit, Delete, Details, and Index View.
+1. First off, open the Index.cshtml file.
+1. We are going to be adding the `<!DOCTYPE html>` to the top of the file right above the `<html>` tag.
+1. Next we are going to add this code in between the `<html>` and `<body>` tag. This code sets the page up to be Bulma friendly by making the webpage responsive.
+
+```ruby
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+</head>
+```
+11. Now we can start using Bulma. Begin by adding a background color class of your choice to the opening `<body>` tag.
+```ruby
+<body style="height: 1000px;" class="has-background-primary-light">
+```
+12. Edit the `<h1>` tag to use the hero, title, and/or the text-weight elements. 
+```ruby
+<h1 class="hero is-warning title is-1 has-text-weight-bold">Favorite Foods</h1>
+```
+13. Edit the `<p>` tag to give the Title a subtitle.
+```ruby
+<p class="subtitle  has-text-info">The Bulma Lab Example</p>
+```
+14. Style the Create New link by adding the button element to it.
+```ruby
+<a class="button is-success" asp-action="Create">Create</a>
+```
+15. Style the table using any of the Bulma table modifiers:
+```ruby
+<table class="table is-striped is-hoverable is-bordered is-fullwidth has-background-warning-light">
+```
+16. Style the table header by giving it a darker color and font.
+```ruby
+<thead class="has-background-warning has-text-weight-bold">
+```
+17. Style the Edit, Delete, and Details buttons at the bottom of the page by giving them the  “button” modifier and one of the six color modifiers.
+```ruby
+<a class="button is-small is-warning"></a>
+```
+18. Now run the project and take a look at the Bulma Lab tab to view your styling on the Index View. 
+
+### Part Two
+1. Open the Details.cshtml file in the BulmaLab folder.
+1. Since you already know the code that needs to be added to make the webpage Bulma friendly, we added it for you.
+1. Edit the `<body>` tag and give your page a background color.
+`class="has-background-primary-light"`
+1. Edit the `<h1>` tag and add the hero and title element to make it stand out.  
+`class="hero is-warning title is-1"`
+1. Edit the file to display like this, which uses <div> tags instead and uses the column modifiers.
+```ruby
+<div class="columns">
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Food)</h1>
+                @Html.DisplayFor(model => model.Food)
+            </div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Category)</h1>
+                @Html.DisplayFor(model => model.Category)
+            </div>
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Brand)</h1>
+                @Html.DisplayFor(model => model.Brand)
+            </div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Cost)</h1>
+                @Html.DisplayFor(model => model.Cost)
+            </div>
+</div>
+```
+6. Style the Columns however you like by giving them using whatever color, size, and text style you want.
+7. Just like in part one, give the edit and cancel links a button modifier and color.
+`class="button is-warning"`
+
+### Part Three
+1. Open the Create.cshtml file in the BulmaLab folder.
+1. Edit the body tag to display a has-background- with a color of your choice.
+1. Give the `<h1>` tag a hero and title modifier like we have already done in previous sections.
+1. Modify the form controls to use Bulma modifiers instead:
+```ruby
+<form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="has-text-danger"></div>
+                <div class="field">
+                    <label asp-for="Food" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Food" class="input" type="text" placeholder="Apple" />
+                        <span asp-validation-for="Food" class="has-text-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Category" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Category" class="input" type="text" placeholder="Fruit" />
+                        <span asp-validation-for="Category" class="has-text-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Brand" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Brand" class="input" type="text" placeholder="Fruity Orchards" />
+                        <span asp-validation-for="Brand" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Cost" class="label"></label>
+                    <div class="control">
+                        <input asp-for="Cost" class="input" type="text" placeholder="3" />
+                        <span asp-validation-for="Cost" class="text-danger"></span>
+                    </div>
+                </div>
+```
+5.  Edit the `<div class="form-group">` to display class=”control" instead. Then put this div inside of another div that uses `<div class=”field”>`.
+6. Edit the input class to use the button modifier and a Bulma color like this:
+```ruby
+	<input type="submit" value="Create" class="button is-success" />
+```
+7. Edit the final section of the file to use the control modifier in the <div> tag and the button modifier in the `<a>` tag. 
+```ruby
+<div class="control">
+        <a class="button is-danger" asp-action="Index">Cancel</a>
+</div>
+```
+8. To save some time copy everything from <!DOCTYPE html> down.
+9. Now open the Edit.cshtml file and paste everything in it. Change any instances of Create to Edit and that is all you need to do for the edit page.
+
+### Part Four
+1. Open up the Delete.cshtml file in the BulmaLab folder. 
+1. You should be able to copy and paste code from the details view into the delete view like this:
+```ruby
+<h1 class="hero is-warning title is-1">Are you sure you want to delete this?</h1>
+    <div>
+        <hr />
+        <div class="columns">
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Food)</h1>
+                @Html.DisplayFor(model => model.Food)
+            </div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Category)</h1>
+                @Html.DisplayFor(model => model.Category)
+            </div>
+            <div class="column is-one-third has-background-danger-light">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Brand)</h1>
+                @Html.DisplayFor(model => model.Brand)
+            </div>
+            <div class="column is-one-third has-background-danger">
+                <h1 class="has-text-weight-bold">@Html.DisplayNameFor(model => model.Cost)</h1>
+                @Html.DisplayFor(model => model.Cost)
+            </div>
+        </div>
+    </div>
+```
+3. Change the <h1> tag to something like Delete instead of details like the example code above. 
+4. Lastly, add button, color and, styling modifiers to the links at the end of the file like this:
+```ruby
+<input type="hidden" asp-for="ID" />
+        <input type="submit" value="Delete" class="button is-focused is-success" /> |
+        <a class="button is-focused is-danger" asp-action="Index">Cancel</a>
+```
 
 
 ## External Resources and References
