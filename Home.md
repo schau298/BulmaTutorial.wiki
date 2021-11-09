@@ -682,7 +682,7 @@ To complete this lab you will need:
         </div>
     </div>
 ```
-3. Change the <h1> tag to something like Delete instead of details like the example code above. 
+3. Change the `<h1>` tag to something like Delete instead of details like the example code above. 
 4. Lastly, add button, color and, styling modifiers to the links at the end of the file like this:
 ```ruby
 <input type="hidden" asp-for="ID" />
