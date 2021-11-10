@@ -516,6 +516,8 @@ Progress bars in Bulma are super simple and used to improve the style of the nat
 ### Lab Overview
 This lab will teach you how to completely style a scaffolded database MVC application that has Create, Edit, Delete, Details, and Index View all with Bulma.
 
+Link to lab demonstration: https://drive.google.com/file/d/1frXrWSuyvPPhHUkLKvnY6Gv8V-MW8JFh/view?usp=sharing
+
 To complete this lab you will need:
 
 * Prior experience with MVC applications
@@ -690,6 +692,8 @@ To complete this lab you will need:
         <a class="button is-focused is-danger" asp-action="Index">Cancel</a>
 ```
 
+### Bulma Lab Assessment
+Please take the Bulma Lab Assessment: https://docs.google.com/forms/d/e/1FAIpQLSeuPT0h7ZzTbSwZpw19T_1tWW6RqE5wK_39cxXuHKX-W3X7yg/viewform?usp=sf_link
 
 ## External Resources and References
 This Bulma training module is made possibly by many important external resources and references. You can find the links to helpful resources listed below.
